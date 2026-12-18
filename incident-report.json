@@ -1,0 +1,319 @@
+{
+  "schema_version": 1,
+  "clock": "virtual, not wall-clock production timing",
+  "incident_statuses": [
+    {
+      "id": 1,
+      "status": "booked",
+      "first_crm_confirmation_s": 0.0
+    },
+    {
+      "id": 2,
+      "status": "needs_operator",
+      "first_crm_confirmation_s": null
+    },
+    {
+      "id": 3,
+      "status": "review",
+      "first_crm_confirmation_s": null
+    }
+  ],
+  "scope": "synthetic sandbox only",
+  "leads": [
+    {
+      "id": 1,
+      "status": "booked",
+      "first_crm_confirmation_s": 0.0
+    },
+    {
+      "id": 2,
+      "status": "booked",
+      "first_crm_confirmation_s": 6.0
+    },
+    {
+      "id": 3,
+      "status": "booked",
+      "first_crm_confirmation_s": 6.0
+    }
+  ],
+  "metrics": {
+    "unique_leads": 3,
+    "duplicate_contact_events": 1,
+    "booked": 3,
+    "alerts": 1,
+    "replays": 1,
+    "responded_to_crm": 3,
+    "crm_sla_seconds": 300,
+    "crm_sla_met_count": 3,
+    "external_effects": {
+      "calendar": 3,
+      "crm": 3
+    }
+  },
+  "audit": [
+    {
+      "seq": 1,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "intake_accepted",
+      "detail": {
+        "channel": "web",
+        "status": "queued"
+      }
+    },
+    {
+      "seq": 2,
+      "at": 1800000000.0,
+      "lead_id": 2,
+      "event": "intake_accepted",
+      "detail": {
+        "channel": "campaign",
+        "status": "queued"
+      }
+    },
+    {
+      "seq": 3,
+      "at": 1800000000.0,
+      "lead_id": 3,
+      "event": "intake_accepted",
+      "detail": {
+        "channel": "web",
+        "status": "review"
+      }
+    },
+    {
+      "seq": 4,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "repeat_contact",
+      "detail": {
+        "channel": "campaign"
+      }
+    },
+    {
+      "seq": 5,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 6,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "crm_78dcffa6cd61a3cf",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 7,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 8,
+      "at": 1800000000.0,
+      "lead_id": 1,
+      "event": "retry_scheduled",
+      "detail": {
+        "delay_seconds": 2,
+        "error": "simulated_timeout_after_commit",
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 9,
+      "at": 1800000000.0,
+      "lead_id": 2,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 10,
+      "at": 1800000000.0,
+      "lead_id": 2,
+      "event": "retry_scheduled",
+      "detail": {
+        "delay_seconds": 2,
+        "error": "simulated_timeout_before_commit",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 11,
+      "at": 1800000002.0,
+      "lead_id": 1,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 2,
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 12,
+      "at": 1800000002.0,
+      "lead_id": 1,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "calendar_6baa69cdaa9ea176",
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 13,
+      "at": 1800000002.0,
+      "lead_id": 2,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 2,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 14,
+      "at": 1800000002.0,
+      "lead_id": 2,
+      "event": "retry_scheduled",
+      "detail": {
+        "delay_seconds": 4,
+        "error": "simulated_timeout_before_commit",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 15,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 3,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 16,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "failure_alert",
+      "detail": {
+        "attempt": 3,
+        "error": "simulated_timeout_before_commit",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 17,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "operator_replay",
+      "detail": {
+        "actor": "demo-operator",
+        "kind": "crm",
+        "reason": "provider green after sandbox outage"
+      }
+    },
+    {
+      "seq": 18,
+      "at": 1800000006.0,
+      "lead_id": 3,
+      "event": "review_approved",
+      "detail": {
+        "actor": "demo-operator",
+        "note": "synthetic lead verified manually"
+      }
+    },
+    {
+      "seq": 19,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 20,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "crm_de3b74c14eee0871",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 21,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 22,
+      "at": 1800000006.0,
+      "lead_id": 2,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "calendar_65dad0c158ada10b",
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 23,
+      "at": 1800000006.0,
+      "lead_id": 3,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 24,
+      "at": 1800000006.0,
+      "lead_id": 3,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "crm_6a678c52d3fd77b6",
+        "kind": "crm"
+      }
+    },
+    {
+      "seq": 25,
+      "at": 1800000006.0,
+      "lead_id": 3,
+      "event": "job_claimed",
+      "detail": {
+        "attempt": 1,
+        "kind": "calendar"
+      }
+    },
+    {
+      "seq": 26,
+      "at": 1800000006.0,
+      "lead_id": 3,
+      "event": "effect_confirmed",
+      "detail": {
+        "external_id": "calendar_cf779c90ea6bb72f",
+        "kind": "calendar"
+      }
+    }
+  ]
+}
